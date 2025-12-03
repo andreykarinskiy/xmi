@@ -1,4 +1,4 @@
-.PHONY: help install install-dev test test-cov lint format type-check clean pre-commit build
+.PHONY: help install install-dev test test-cov lint format type-check clean pre-commit build release version
 
 help:  ## Показать это сообщение помощи
 	@echo "Доступные команды:"
@@ -39,5 +39,18 @@ pre-commit:  ## Запустить pre-commit для всех файлов
 
 build:  ## Собрать пакет
 	python -m build
+
+version:  ## Показать текущую и следующую версию
+	@echo "Текущая версия:"
+	@python -c "import sys; sys.path.insert(0, 'src'); import xmi; print(xmi.__version__)"
+	@echo "\nСледующая версия (будет создана при релизе):"
+	@semantic-release version --print || echo "Установите python-semantic-release: pip install python-semantic-release"
+
+changelog:  ## Показать unreleased изменения
+	@semantic-release changelog --unreleased || echo "Установите python-semantic-release: pip install python-semantic-release"
+
+release-check:  ## Проверить, что будет сделано при релизе
+	@echo "Анализ коммитов для релиза:"
+	@semantic-release version --print || echo "Установите python-semantic-release: pip install python-semantic-release"
 
 all: format lint type-check test  ## Запустить все проверки

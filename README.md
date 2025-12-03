@@ -94,6 +94,17 @@ pip install -e ".[dev]"
 pre-commit install
 ```
 
+### Релизы и версионирование
+
+Проект использует автоматизированное семантическое версионирование:
+
+- **Коммиты** следуют [Conventional Commits](https://www.conventionalcommits.org/ru/)
+- **Версии** следуют [Semantic Versioning](https://semver.org/lang/ru/)
+- **CHANGELOG** генерируется автоматически
+- **Релизы** создаются автоматически при мердже в `main`
+
+Подробнее см. [docs/3. Процесс релизов.md](docs/3.%20Процесс%20релизов.md)
+
 ### Запуск тестов
 
 ```bash
